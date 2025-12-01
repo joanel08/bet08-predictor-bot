@@ -1,0 +1,34 @@
+from telegram.ext import Application, CommandHandler, MessageHandler, filters
+
+TOKEN = "8543470501:AAFIRKgaqQEScHHqIcg6wTZQjJJ6RLkkado"
+
+async def start(update, context):
+    await update.message.reply_text(
+        "Bienvenue sur BET08 PREDICTOR ! 🚀\n\n"
+        "Avant d'utiliser les pronostics, créez un compte Betwinner ou 1WIN.\n\n"
+        "👉 Choisis ta plateforme :\n"
+        "• Betwinner\n"
+        "• 1WIN\n\n"
+        "Écris simplement le nom."
+    )
+
+async def message_handler(update, context):
+    txt = update.message.text.lower()
+
+    if "betwinner" in txt:
+        await update.message.reply_text("🔗 Lien Betwinner : https://bwredir.com/2nkr\n🎫 Code promo : JOANEL08")
+        return
+
+    if "1win" in txt:
+        await update.message.reply_text("🔗 Lien 1WIN : https://1wymky.life/?p=sfb8\n🎫 Code promo : BETO8WIN")
+        return
+
+    await update.message.reply_text("Choisis un jeu : Mines ⭐, Bombes 💣, Lucky Jet ✈️, Crash 🚀")
+
+app = Application.builder().token(TOKEN).build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(MessageHandler(filters.TEXT, message_handler))
+
+app.run_polling()
+
